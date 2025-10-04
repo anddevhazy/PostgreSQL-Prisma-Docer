@@ -1,13 +1,13 @@
-# BACKEND FULL COURSE - Node.JS Express.JS Prisma PostgreSQL & Docker
+# Node.JS Express.JS Prisma PostgreSQL & Docker
 
 This guide provides an overview of the codebase, the functionality of the app, and detailed instructions on how to set up and run the app. Make sure to follow all steps carefully, especially regarding Node.js version requirements.
 
 ## Overview
 
-This is an **Dockerized** and authentication-protected Todo App using **Node.js**, **Express.js**, **bcrypt**, **JWT authentication**, **Prisma**, and **PostgreSQL**. The app allows users to:
+This is a **Dockerized** and authentication-protected App using **Node.js**, **Express.js**, **bcrypt**, **JWT authentication**, **Prisma**, and **PostgreSQL**. The app allows users to:
 - **Register**: Create a new account.
 - **Login**: Authenticate and receive a JWT token.
-- **Manage Todos**: Perform auth protected CRUD operations on their own todo tasks after logging in.
+- **Manage Activities**: Perform auth protected CRUD operations on their own tasks after logging in.
 
 ## Project Structure
 
@@ -17,7 +17,7 @@ Here’s the corrected and complete project structure diagram for the auth-prote
 backend-todo-app/
 │
 ├── public/
-│   └── index.html              # The frontend HTML file for authentication and todo management
+│   └── index.html              # The frontend HTML file for authentication and activity management
 │
 ├── prisma/
 │   ├── schema.prisma           # The frontend HTML file for authentication and todo management
@@ -25,6 +25,8 @@ backend-todo-app/
 │
 ├── src/
 │   ├── controllers/            # (Optional) For future separation of concerns
+│       └── authController.js        # Controllers for user registration and login
+│       └── todoController.js        # Controllers for authenticated CRUD operations on todos
 │   └── middlewares/
 │       └── authMiddleware.js    # Middleware for verifying JWT and protecting routes
 │   └── routes/
@@ -45,7 +47,7 @@ backend-todo-app/
 - **`prisma/`**: Contains Prisma's schema (`schema.prisma`) and migration files. After each schema change, migration files are generated here to apply database changes.
 - **`public/`**: Contains the frontend HTML file. This file interacts with the backend API for user registration, login, and todo management.
 - **`src/`**: The core backend code.
-  - **`controllers/`** (optional): A directory to organize logic and separate it from the routes if needed in the future.
+  - **`controllers/`** A directory to organize logic and separate it from the routes.
   - **`middlewares/`**: Contains middleware for handling JWT-based authentication, protecting routes that require authentication.
   - **`routes/`**: Contains API routes for handling authentication and CRUD operations for todos.
   - **`prismaClient.js`**: Sets up the Prisma client for database interaction.
@@ -72,8 +74,8 @@ This project structure and workflow will help organize your code and make it eas
 1. **Clone the Repository**:
 
 ```bash
-git clone https://github.com/your-username/backend-todo-app.git
-cd backend-todo-app
+git clone https://github.com/anddevhazy/PostgreSQL-Prisma-Docer
+cd PostgreSQL-Prisma-Docer
 ```
 
 2. **Generate the Prisma Client**:
@@ -100,7 +102,7 @@ cd backend-todo-app
 
 `docker compose up -d`
 
-If you want to boot it up without it commandeering your terminal (you'll have to stop if via Docker Desktop though).
+If you want to boot it up without it commanding your terminal (you'll have to stop if via Docker Desktop though).
 
 6. **To login to docker PostgreSQL database (from a new terminal instance while docker containers are running) where you can run SQL commands and modify database!**:
 

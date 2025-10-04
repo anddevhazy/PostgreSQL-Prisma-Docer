@@ -1,0 +1,42 @@
+import mongoose from 'mongoose';
+
+const TodoSchema = new mongoose.Schema({
+  task: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  completed: {
+    type: Boolean,
+    default: false,
+  },
+  // reference to User model
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+  },
+}, { timestamps: true });
+
+const UserSchema = new mongoose.Schema({
+  username: {
+    type: String,
+    unique: true,
+    required: true,
+    trim: true,
+  },
+  password: {
+    type: String,
+    required: true,
+  },
+  // One-to-many: user has many todos
+  todos: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Todo',
+    }
+  ],
+}, { timestamps: true });
+
+export const User = mongoose.model('User', UserSchema);
+export const Todo = mongoose.model('Todo', TodoSchema);
